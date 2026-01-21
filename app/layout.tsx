@@ -1,45 +1,34 @@
-// app/layout.tsx
 import "./globals.css";
+import Providers from "@/app/providers";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Navbar from "@/app/components/Navbar";
 
-export const metadata: Metadata = {
-  title: "Personal Web — Demo",
-  description: "โครงสร้างตัวอย่างสำหรับงาน Personal Website (Next.js App Router)",
+export const metadata: Metadata = { title: "Arraya Portfolio" };
 
-};
-
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/course", label: "Course" },
-  { href: "/project", label: "Project" },
-  { href: "/contact", label: "Contact" },
-];
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="th">
+    <html lang="en">
       <body>
-        <header className="site-header">
-          <nav className="nav">
-            <Link className="brand" href="/">Arraya</Link>
-            <div className="spacer" />
-            {nav.map((item) => (
-              <Link key={item.href} className="nav-link" href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </header>
+        {/* ✅ Providers ต้องคลุมทั้งหมดเพื่อให้ Navbar ใช้ session ได้ */}
+        <Providers>
+          
+          {/* เรียกใช้ Component Navbar */}
+          <Navbar />
 
-        <main className="site-content">{children}</main>
-        <footer className="site-footer">
-          <p>© {new Date().getFullYear()} Your Name — Advanced Web Development</p>
-        </footer>
+          <main className="site-content">{children}</main>
+
+          <footer className="site-footer">
+            <p>
+              © {new Date().getFullYear()} Arraya — Built with Next.js & Passion
+            </p>
+          </footer>
+
+        </Providers>
       </body>
     </html>
-
   );
-
 }
